@@ -15,7 +15,7 @@ docker build --progress=plain -t ut99:latest .
 
 ```
 docker build -t ut99:latest \
- --build-arg PATCH=https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v469e-rc7/OldUnreal-UTPatch469e-Linux-amd64.tar.bz2 \
+ --build-arg PATCH=https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v469e-rc9/OldUnreal-UTPatch469e-Linux-amd64.tar.bz2 \
  .
 ```
 

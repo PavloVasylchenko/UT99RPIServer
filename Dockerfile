@@ -3,7 +3,7 @@ FROM ubuntu:24.04 AS builder
 # Specifies the path to the ISO file to be used.
 ARG ISO=https://archive.org/download/ut-goty/UT_GOTY_CD1.iso
 # Specifies the path to the patch version file.
-ARG PATCH=https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v469e-rc7/OldUnreal-UTPatch469e-Linux-arm64.tar.bz2
+ARG PATCH=https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v469e-rc9/OldUnreal-UTPatch469e-Linux-arm64.tar.bz2
 # List of files and directories within the ISO file to be ignored (filtered) during the unpacking process.
 ARG SKIP=https://github.com/OldUnreal/FullGameInstallers/raw/refs/heads/master/Windows/Installer/skip.txt
 # URL to the MapVote mutator that will be enabled by default, allowing players to vote for the next map.

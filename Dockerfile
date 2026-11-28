@@ -7,7 +7,7 @@ ARG PATCH=https://github.com/OldUnreal/UnrealTournamentPatches/releases/download
 # List of files and directories within the ISO file to be ignored (filtered) during the unpacking process.
 ARG SKIP=https://github.com/OldUnreal/FullGameInstallers/raw/refs/heads/master/Windows/Installer/skip.txt
 # URL to the MapVote mutator that will be enabled by default, allowing players to vote for the next map.
-ARG MAPVOTE=https://unreal-archive-files.eu-central-1.linodeobjects.com/Unreal%20Tournament/Mutators/M/8/8/c441c8/MapvoteLA13.zip
+ARG MAPVOTE=https://unreal-archive-files-eu.s3.de.io.cloud.ovh.net/Unreal%20Tournament/Mutators/M/8/8/c441c8/MapvoteLA13.zip
 # Game folder
 ARG UNREAL=/Unreal
 

@@ -11,11 +11,11 @@ docker build -t ut99:latest .
 docker build --progress=plain -t ut99:latest .
 ```
 
-# Build image Linux amd64 (x64_86)
+# Build image Linux amd64 (x86_64)
 
 ```
 docker build -t ut99:latest \
- --build-arg PATCH=https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v469e/OldUnreal-UTPatch469e-Linux-amd64.tar.bz2 .
+ --build-arg PATCH=https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v469f-rc7/OldUnreal-UTPatch469f-Linux-amd64.tar.bz2 .
 ```
 
 # Run Server

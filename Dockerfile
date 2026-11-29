@@ -3,11 +3,12 @@ FROM ubuntu:24.04 AS builder
 # Specifies the path to the ISO file to be used.
 ARG ISO=https://archive.org/download/ut-goty/UT_GOTY_CD1.iso
 # Specifies the path to the patch version file.
-ARG PATCH=https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v469e/OldUnreal-UTPatch469e-Linux-arm64.tar.bz2
+ARG PATCH=https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v469f-rc7/OldUnreal-UTPatch469f-Linux-arm64.tar.bz2
 # List of files and directories within the ISO file to be ignored (filtered) during the unpacking process.
 ARG SKIP=https://github.com/OldUnreal/FullGameInstallers/raw/refs/heads/master/Windows/Installer/skip.txt
 # URL to the MapVote mutator that will be enabled by default, allowing players to vote for the next map.
-ARG MAPVOTE=https://unreal-archive-files.eu-central-1.linodeobjects.com/Unreal%20Tournament/Mutators/M/8/8/c441c8/MapvoteLA13.zip
+# From here https://unrealarchive.org/unreal-tournament/mutators/M/map-vote-la13_88c441c8.html
+ARG MAPVOTE=https://unreal-archive-files-eu.s3.de.io.cloud.ovh.net/Unreal%20Tournament/Mutators/M/8/8/c441c8/MapvoteLA13.zip
 # Game folder
 ARG UNREAL=/Unreal
 
@@ -21,14 +22,15 @@ ADD ${MAPVOTE} /storage/
 
 RUN mkdir ${UNREAL} && cd ${UNREAL}
 
-# Specifies the time zone required for installing libsdl2-2.0-0.
+# Configure the container time zone.
 RUN ln -fs /usr/share/zoneinfo/UTC /etc/localtime
 
-# Installs dependencies for unpacking archives and graphics libraries required to run the game.
+# Install archive tools and the C++ runtime required by the dedicated server.
+# SDL3 is bundled with the patch in System; no system SDL2 package is needed.
 RUN apt-get update && apt-get install -y \
     bzip2 \
     p7zip-full \
-    libsdl2-2.0-0
+    libstdc++6
 
 # Unpacks the contents of the ISO file, using a skip list to filter only the required files.
 RUN 7z x -aoa -o/Unreal/ -x@/storage/$(basename ${SKIP}) /storage/$(basename ${ISO})
@@ -44,10 +46,9 @@ ENV DEBIAN_FRONTEND=noninteractive
 ############################################# SYSTEM FOLDER ##########################################################################################
 WORKDIR ${UNREAL}
 RUN ls ${UNREAL}
-# Create env variables with folder prefixes and suffixes
-RUN echo "ARCH=$(uname -m)" > unreal.env &&  \
-    ( [ "$(uname -m)" = 'x86_64' ] && echo 'SYSTEM_FOLDER=System64' >> unreal.env ) || \
-    ( [ "$(uname -m)" = 'aarch64' ] && echo 'SYSTEM_FOLDER=SystemARM64' >> unreal.env )
+# Since 469f all Linux architectures use the same System directory.
+RUN echo "ARCH=$(uname -m)" > unreal.env && \
+    echo 'SYSTEM_FOLDER=System' >> unreal.env
 
 RUN cat ${UNREAL}/unreal.env
 
@@ -142,9 +143,7 @@ RUN find ./Maps/ -type f -name '*.uz' | xargs rm
 ############################################# SET PROPERTY FILE VALUES ###############################################################################
 # Set Working Directory
 
-RUN . ${UNREAL}/unreal.env && \
-    mv ${UNREAL}/$SYSTEM_FOLDER/UnrealTournament.ini ${UNREAL}/System/
-
+# Configuration and binaries now share System; no INI relocation is needed.
 WORKDIR ${UNREAL}/System
 
 RUN sed -i 's/^AdminPassword=.*/AdminPassword=qwerty123/' UnrealTournament.ini
